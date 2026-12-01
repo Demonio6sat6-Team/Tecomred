@@ -28,14 +28,22 @@ const mysqlHost = process.env.MYSQL_HOST || process.env.MYSQLHOST || 'localhost'
 const mysqlUser = process.env.MYSQL_USER || process.env.MYSQLUSER || 'root';
 const mysqlPassword = process.env.MYSQL_PASSWORD || process.env.MYSQLPASSWORD || '';
 const mysqlDatabase = process.env.MYSQL_DATABASE || process.env.MYSQLDATABASE || 'tecomred';
+const mysqlPort = Number(process.env.MYSQL_PORT || process.env.MYSQLPORT || 3306);
+// Railway puede exponer la conexión como URL (mysql://user:pass@host:port/db).
+const mysqlUrl = process.env.DATABASE_URL || process.env.MYSQL_URL || process.env.MYSQL_PUBLIC_URL;
 
-const conn = await mysql.createConnection({
-  host:     mysqlHost,
-  user:     mysqlUser,
-  password: mysqlPassword,
-  database: mysqlDatabase,
-  multipleStatements: true,
-});
+const conn = await mysql.createConnection(
+  mysqlUrl
+    ? { uri: mysqlUrl, multipleStatements: true }
+    : {
+        host:     mysqlHost,
+        port:     mysqlPort,
+        user:     mysqlUser,
+        password: mysqlPassword,
+        database: mysqlDatabase,
+        multipleStatements: true,
+      },
+);
 
 console.log(`\n📦 Conectado a MySQL — base de datos: ${mysqlDatabase}\n`);
 
