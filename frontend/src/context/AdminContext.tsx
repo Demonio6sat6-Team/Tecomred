@@ -4,6 +4,7 @@ import { categories as initialCategories } from '../data/products';
 import type { Review } from '../data/reviews';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { useLocation } from 'react-router-dom';
+import { API_URL } from '../utils/api';
 
 export interface Order {
   id: string;
@@ -198,8 +199,6 @@ const defaultSettings: StoreSettings = {
   stat3Value: '10',   stat3Suffix: ' años', stat3Label: 'De experiencia',
   stat4Value: '24',   stat4Suffix: '/7',    stat4Label: 'Soporte técnico',
 };
-
-const API_URL = (import.meta.env.VITE_API_URL as string | undefined) || '/api';
 
 function makeApiCall() {
   return async function apiCall<T>(endpoint: string, options?: RequestInit): Promise<T> {

@@ -3,8 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, ShieldCheck, UserRound } from 'lucide-react';
 import { useAdmin } from '../context/AdminContext';
 import { usePageTitle } from '../hooks/usePageTitle';
-
-const API_URL = (import.meta.env.VITE_API_URL as string | undefined) || '/api';
+import { API_URL } from '../utils/api';
 
 type LoginResponse = {
   token?: string;

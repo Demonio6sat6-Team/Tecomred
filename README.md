@@ -195,7 +195,7 @@ cp frontend/.env.example frontend/.env
 | `ADMIN_USER` / `ADMIN_PASSWORD` | backend | Credenciales del primer administrador |
 | `ADMIN_API_KEY` | backend | Clave aleatoria para firmar los tokens |
 | `MYSQL_HOST` / `MYSQL_USER` / `MYSQL_PASSWORD` / `MYSQL_DATABASE` | backend | Conexión a MySQL |
-| `VITE_API_URL` | frontend | URL de la API (en local se usa `/api`) |
+| `VITE_API_URL` | frontend | URL HTTPS completa de la API terminada en `/api` (en local se usa `/api`) |
 
 > [!IMPORTANT]
 > Nunca subas los archivos `.env` al repositorio. Usa contraseñas y claves únicas en producción.
@@ -261,7 +261,7 @@ Todas las rutas están bajo `/api`. Las operaciones de escritura requieren el en
 | **Frontend** | Vercel | Usa el `vercel.json` de la raíz: compila `frontend/` y publica `frontend/dist` |
 | **Backend + MySQL** | Railway | Ejecuta `npm run build` y `npm start` dentro de `backend/` |
 
-La rama de producción es **`master`**. Configura en Vercel la variable `VITE_API_URL` con la URL pública de la API, y en Railway las variables del backend.
+La rama de producción es **`master`**. Configura en Vercel `VITE_API_URL` con la URL HTTPS completa de la API terminada en `/api`; el frontend valida el valor y usa el backend de Railway como respaldo en producción si la variable falta o está incompleta.
 
 <br />
 

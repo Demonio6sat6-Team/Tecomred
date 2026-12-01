@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy, HardDrive, ImageIcon, Loader2, Pencil, Trash2, Upload, UploadCloud } from 'lucide-react';
 import { useAdmin } from '../../context/AdminContext';
 import { adminAlert } from '../../utils/adminAlerts';
+import { API_URL } from '../../utils/api';
 import { EmptyState, PageHeader, SearchInput, StatCard } from '../../components/admin/AdminUI';
 
 interface MediaFile {
@@ -15,7 +16,6 @@ interface MediaFile {
   created_at: string;
 }
 
-const API_URL = (import.meta.env.VITE_API_URL as string | undefined) || '/api';
 const MAX_MB = 10;
 const MAX_FILES = 10;
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif'];

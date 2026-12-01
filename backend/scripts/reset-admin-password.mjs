@@ -8,7 +8,7 @@
  *   - Conexión MySQL: MYSQL_HOST / MYSQL_USER / MYSQL_PASSWORD / MYSQL_DATABASE
  *     o DATABASE_URL (p. ej. la MySQL pública de Railway) o MYSQL_URL.
  *   - ADMIN_USER        usuario del administrador a resetear (defecto: admin)
- *   - ADMIN_PASSWORD    nueva contraseña (defecto: tecomred2026)
+ *   - ADMIN_PASSWORD    nueva contraseña (obligatoria)
  *   - ADMIN_EMAIL       correo opcional para el administrador
  *
  * El script actualiza el password_hash con bcrypt (12 rounds) si el
@@ -28,11 +28,11 @@ const env = process.env;
 // inyecta Railway en el contenedor (MYSQLHOST, MYSQLUSER, ...).
 const url = env.DATABASE_URL || env.MYSQL_URL || env.MYSQL_PUBLIC_URL;
 const username = (env.ADMIN_USER || "admin").trim().toLowerCase();
-const password = env.ADMIN_PASSWORD || "tecomred2026";
+const password = env.ADMIN_PASSWORD;
 const email = env.ADMIN_EMAIL ? env.ADMIN_EMAIL.trim().toLowerCase() : null;
 
-if (password.length < 8) {
-  console.error("❌ La contraseña debe tener al menos 8 caracteres.");
+if (!password || password.length < 8) {
+  console.error("❌ Define ADMIN_PASSWORD con al menos 8 caracteres antes de ejecutar este script.");
   process.exit(1);
 }
 

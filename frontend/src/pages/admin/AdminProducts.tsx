@@ -7,9 +7,9 @@ import { useCurrency } from '../../hooks/useCurrency';
 import type { Product } from '../../types';
 import { adminAlert } from '../../utils/adminAlerts';
 import { productSchema, validate, type FieldErrors } from '../../utils/adminValidation';
+import { API_URL } from '../../utils/api';
 import { Badge, EmptyState, Field, Modal, PageHeader, SearchInput, Segmented, StatCard, Switch, type Tone } from '../../components/admin/AdminUI';
 
-const API_URL = (import.meta.env.VITE_API_URL as string | undefined) || '/api';
 const MAX_UPLOAD_MB = 10;
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif'];
 

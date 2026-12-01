@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { API_URL as API_BASE } from '../utils/api';
 
 export interface PageVisit {
   id: string;
@@ -64,9 +65,6 @@ const SESSION_KEY = 'tr_session_id';
 const HEARTBEAT_MS = 10_000; // 10s
 const LIVE_POLL_MS = 2_500; // 2.5s for admin real-time
 const SESSION_TIMEOUT_MS = 60_000; // 1 min inactive = offline
-
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)
-  ?? (import.meta.env.DEV ? '/api' : '/api');
 
 const PAGE_LABELS: Record<string, string> = {
   '/':            'Inicio',
