@@ -140,6 +140,8 @@ export default function App() {
                     <Route path="configuracion"   element={<AdminSettings />} />
                     <Route path="nosotros"        element={<AdminAbout />} />
                     <Route path="proyectos"       element={<AdminProjects />} />
+                    <Route path="contenido"       element={<Navigate to="/admin/nosotros" replace />} />
+                    <Route path="sobre-nosotros"  element={<Navigate to="/admin/nosotros" replace />} />
                     <Route path="analytics"       element={<Navigate to="/admin/reportes" replace />} />
                     <Route path="seguimiento"     element={<Navigate to="/admin/pedidos" replace />} />
                     <Route path="*"               element={<NotFound />} />

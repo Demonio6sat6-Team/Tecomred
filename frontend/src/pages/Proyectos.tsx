@@ -24,14 +24,14 @@ export default function Proyectos() {
         </div>
         <div className="relative mx-auto max-w-3xl">
           <span className="mb-4 inline-block rounded-full border border-violet-200 bg-violet-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-violet-700">
-            Portafolio
+            {settings.projectsBadge || 'Portafolio'}
           </span>
           <h1 className="mb-6 text-4xl font-extrabold text-slate-900 sm:text-5xl">
-            Proyectos que hablan por <span className="gradient-text">nuestra experiencia</span>
+            {settings.projectsTitle || 'Proyectos que hablan por'}{' '}
+            <span className="gradient-text">{settings.projectsTitleHighlight || 'nuestra experiencia'}</span>
           </h1>
           <p className="text-lg leading-relaxed text-slate-600">
-            Hemos ejecutado proyectos de redes y tecnología para empresas, instituciones públicas y comunidades
-            en todo el Perú. Cada proyecto es un testimonio de nuestro compromiso con la calidad.
+            {settings.projectsDescription || 'Hemos ejecutado proyectos de redes y tecnología para empresas, instituciones públicas y comunidades en todo el Perú. Cada proyecto es un testimonio de nuestro compromiso con la calidad.'}
           </p>
         </div>
       </section>
@@ -67,10 +67,10 @@ export default function Proyectos() {
 
       <section className="px-4 py-20 text-center">
         <div className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-10 shadow-sm">
-          <h2 className="mb-3 text-2xl font-extrabold text-slate-900">¿Tienes un proyecto en mente?</h2>
-          <p className="mb-6 text-slate-600">Cuéntanos tu necesidad y te preparamos una solución a medida.</p>
+          <h2 className="mb-3 text-2xl font-extrabold text-slate-900">{settings.projectsCtaTitle || '¿Tienes un proyecto en mente?'}</h2>
+          <p className="mb-6 text-slate-600">{settings.projectsCtaDescription || 'Cuéntanos tu necesidad y te preparamos una solución a medida.'}</p>
           <a href="/contacto" className="gradient-brand inline-block rounded-xl px-8 py-3 font-bold text-white shadow-md shadow-violet-500/20 transition-opacity hover:opacity-90">
-            Contáctanos
+            {settings.projectsCtaButton || 'Contáctanos'}
           </a>
         </div>
       </section>

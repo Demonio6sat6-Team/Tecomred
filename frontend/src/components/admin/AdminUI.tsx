@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ElementType, type ReactNode } from 'react';
-import { AlertCircle, X } from 'lucide-react';
+import { AlertCircle, BriefcaseBusiness, Info, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useAdmin } from '../../context/AdminContext';
 
 import type { Tone } from '../../utils/adminFormat';
@@ -160,6 +161,40 @@ export function TableSkeleton({ rows = 5 }: { rows?: number }) {
   return (
     <div className="space-y-3 p-5" aria-hidden="true">
       {Array.from({ length: rows }, (_, index) => <div key={index} className="admin-skeleton h-10" />)}
+    </div>
+  );
+}
+
+export function ContentTabs({ active }: { active: 'nosotros' | 'proyectos' }) {
+  return (
+    <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xs sm:w-fit" role="tablist" aria-label="Secciones de contenido">
+      <Link
+        to="/admin/nosotros"
+        role="tab"
+        aria-selected={active === 'nosotros'}
+        className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-all ${
+          active === 'nosotros'
+            ? 'border-2 border-violet-600 bg-violet-50 text-violet-700 shadow-xs'
+            : 'border-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+        }`}
+      >
+        <Info className="h-4 w-4" />
+        <span>Nosotros</span>
+      </Link>
+      <span className="text-slate-300 font-light select-none px-0.5" aria-hidden="true">|</span>
+      <Link
+        to="/admin/proyectos"
+        role="tab"
+        aria-selected={active === 'proyectos'}
+        className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition-all ${
+          active === 'proyectos'
+            ? 'border-2 border-violet-600 bg-violet-50 text-violet-700 shadow-xs'
+            : 'border-2 border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+        }`}
+      >
+        <BriefcaseBusiness className="h-4 w-4" />
+        <span>Proyectos</span>
+      </Link>
     </div>
   );
 }

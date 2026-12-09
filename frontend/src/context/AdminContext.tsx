@@ -121,6 +121,13 @@ export interface StoreSettings {
   aboutCtaButton: string;
   aboutTeam: AboutPerson[];
   projects: Project[];
+  projectsBadge: string;
+  projectsTitle: string;
+  projectsTitleHighlight: string;
+  projectsDescription: string;
+  projectsCtaTitle: string;
+  projectsCtaDescription: string;
+  projectsCtaButton: string;
   // Hero stats
   stat1Value: string;
   stat1Suffix: string;
@@ -265,6 +272,13 @@ const defaultSettings: StoreSettings = {
     { icon: 'wifi', title: 'Internet Rural — Comunidades Andinas', description: 'Proyecto de conectividad para 8 comunidades rurales usando enlaces punto a punto y equipos MikroTik.', tags: ['MikroTik', 'Punto a Punto', 'Rural'], year: '2022' },
     { icon: 'building', title: 'Red Universitaria — Campus Norte', description: 'Actualización completa de la red universitaria con fibra óptica y switching de alta disponibilidad.', tags: ['Fibra Óptica', 'Alta Disponibilidad', 'Core Switch'], year: '2022' },
   ],
+  projectsBadge: 'Portafolio',
+  projectsTitle: 'Proyectos que hablan por',
+  projectsTitleHighlight: 'nuestra experiencia',
+  projectsDescription: 'Hemos ejecutado proyectos de redes y tecnología para empresas, instituciones públicas y comunidades en todo el Perú. Cada proyecto es un testimonio de nuestro compromiso con la calidad.',
+  projectsCtaTitle: '¿Tienes un proyecto en mente?',
+  projectsCtaDescription: 'Cuéntanos tu necesidad y te preparamos una solución a medida.',
+  projectsCtaButton: 'Contáctanos',
   stat1Value: '500',  stat1Suffix: '+',     stat1Label: 'Productos en stock',
   stat2Value: '2000', stat2Suffix: '+',     stat2Label: 'Clientes satisfechos',
   stat3Value: '10',   stat3Suffix: ' años', stat3Label: 'De experiencia',

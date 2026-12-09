@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ElementType } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Clock, Globe, Loader2, LogOut, Mail, MapPin, Phone, RotateCcw, Save, SlidersHorizontal, Store, Wallet } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { BriefcaseBusiness, Clock, Globe, Info, Loader2, LogOut, Mail, MapPin, Phone, RotateCcw, Save, SlidersHorizontal, Store, Wallet } from 'lucide-react';
 import { useAdmin, type StoreSettings } from '../../context/AdminContext';
 import { useCurrency } from '../../hooks/useCurrency';
 import { adminAlert } from '../../utils/adminAlerts';
@@ -130,6 +130,49 @@ export default function AdminSettings() {
           </div>
         </Section>
       </form>
+
+      {/* Acceso directo a contenido de páginas */}
+      <section className="admin-card p-5 sm:p-6 space-y-4">
+        <div>
+          <h3 className="text-base font-bold text-slate-900">Páginas y Contenido web</h3>
+          <p className="mt-0.5 text-xs text-slate-500">Edita las secciones públicas de Nosotros y el portafolio de Proyectos.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div className="flex items-start gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-700">
+                <Info className="h-5 w-5" />
+              </span>
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">Nosotros</h4>
+                <p className="mt-1 text-xs text-slate-600">Misión, visión, equipo, banners y beneficios destacados.</p>
+              </div>
+            </div>
+            <div className="mt-4 pt-3 border-t border-slate-200/60 flex justify-end">
+              <Link to="/admin/nosotros" className="admin-btn admin-btn-secondary admin-btn-sm font-semibold">
+                Editar Nosotros →
+              </Link>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+            <div className="flex items-start gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700">
+                <BriefcaseBusiness className="h-5 w-5" />
+              </span>
+              <div>
+                <h4 className="text-sm font-bold text-slate-900">Proyectos</h4>
+                <p className="mt-1 text-xs text-slate-600">Portafolio público, casos de éxito, tecnologías y años de ejecución.</p>
+              </div>
+            </div>
+            <div className="mt-4 pt-3 border-t border-slate-200/60 flex justify-end">
+              <Link to="/admin/proyectos" className="admin-btn admin-btn-secondary admin-btn-sm font-semibold">
+                Editar Proyectos →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="admin-card flex flex-col gap-3 !border-rose-200 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div><h3 className="text-[15px] !text-rose-700">Cerrar sesión</h3><p className="text-xs text-slate-500">Cierra la sesión activa del panel en este navegador.</p></div>

@@ -90,7 +90,13 @@ export default function AdminLayout() {
 
   const results = useMemo(() => {
     if (query.length < 2) return [];
+    const matchingPages = allNavItems
+      .filter(item => item.label.toLocaleLowerCase('es').includes(query) || (item.to === '/admin/nosotros' && 'sobre nosotros contenido misión visión equipo'.includes(query)) || (item.to === '/admin/proyectos' && 'portafolio proyectos trabajos casos de éxito'.includes(query)))
+      .slice(0, 2)
+      .map(item => ({ label: item.label, detail: 'Sección del panel', to: item.to, type: 'Página' }));
+
     return [
+      ...matchingPages,
       ...orders.filter(order => `${order.id} ${order.customer} ${order.email}`.toLocaleLowerCase('es').includes(query)).slice(0, 3).map(order => ({ label: order.id, detail: order.customer, to: `/admin/pedidos?search=${encodeURIComponent(order.id)}`, type: 'Orden' })),
       ...products.filter(product => product.name.toLocaleLowerCase('es').includes(query)).slice(0, 4).map(product => ({ label: product.name, detail: product.category, to: `/admin/productos?search=${encodeURIComponent(product.name)}`, type: 'Producto' })),
       ...customers.filter(customer => `${customer.name} ${customer.email}`.toLocaleLowerCase('es').includes(query)).slice(0, 3).map(customer => ({ label: customer.name, detail: customer.email, to: `/admin/clientes?search=${encodeURIComponent(customer.email)}`, type: 'Cliente' })),
