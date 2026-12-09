@@ -3,8 +3,8 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://tecomred-production.up.railway.app/api/:path*" },
-    { "source": "/uploads/:path*", "destination": "https://tecomred-production.up.railway.app/uploads/:path*" },
+    { "source": "/api/:path*", "destination": "https://fabulous-respect-production-3f3da5e2.up.railway.app/api/:path*" },
+    { "source": "/uploads/:path*", "destination": "https://fabulous-respect-production-3f3da5e2.up.railway.app/uploads/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
