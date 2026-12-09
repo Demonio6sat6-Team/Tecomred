@@ -62,6 +62,14 @@ export interface AboutPerson {
   image: string;
 }
 
+export interface Project {
+  title: string;
+  description: string;
+  tags: string[];
+  year: string;
+  icon: 'building' | 'wifi' | 'server' | 'shield';
+}
+
 export interface StoreSettings {
   storeName: string;
   storeEmail: string;
@@ -82,9 +90,37 @@ export interface StoreSettings {
   adminPass: string;
   brands: { name: string; colorClass: string }[];
   categories: string[];
+  aboutBadge: string;
+  aboutExploreButton: string;
+  aboutContactButton: string;
+  aboutTitleMain: string;
+  aboutTitleHighlight: string;
+  aboutDescription: string;
+  aboutHighlight1: string;
+  aboutHighlight2: string;
+  aboutHeroCard1Title: string;
+  aboutHeroCard1Description: string;
+  aboutHeroCard2Title: string;
+  aboutHeroCard2Description: string;
+  aboutNetworkLabel: string;
+  aboutProductImageTitle: string;
+  aboutImage1: string;
+  aboutImage2: string;
+  aboutPurposeEyebrow: string;
+  aboutPurposeTitle: string;
+  aboutPurposeDescription: string;
+  aboutMissionTitle: string;
   aboutMission: string;
+  aboutVisionTitle: string;
   aboutVision: string;
+  aboutTeamEyebrow: string;
+  aboutTeamTitle: string;
+  aboutTeamDescription: string;
+  aboutCtaEyebrow: string;
+  aboutCtaTitle: string;
+  aboutCtaButton: string;
   aboutTeam: AboutPerson[];
+  projects: Project[];
   // Hero stats
   stat1Value: string;
   stat1Suffix: string;
@@ -186,13 +222,48 @@ const defaultSettings: StoreSettings = {
     { name: 'Seagate',  colorClass: 'text-emerald-400' },
   ],
   categories: initialCategories.filter(c => c !== 'Todos'),
+  aboutBadge: 'Conoce SiscomRed',
+  aboutExploreButton: 'Explorar catálogo',
+  aboutContactButton: 'Hablar con nosotros',
+  aboutTitleMain: 'Tecnología que conecta',
+  aboutTitleHighlight: 'tus proyectos.',
+  aboutDescription: 'Somos especialistas en sistemas, redes y equipos de cómputo. Te ayudamos a elegir la solución adecuada con asesoría cercana y productos para cada proyecto.',
+  aboutHighlight1: 'Equipos para cada necesidad',
+  aboutHighlight2: 'Asesoría personalizada',
+  aboutHeroCard1Title: 'Redes para avanzar',
+  aboutHeroCard1Description: 'Soluciones para hogares y empresas',
+  aboutHeroCard2Title: 'Tecnología con respaldo',
+  aboutHeroCard2Description: 'Te acompañamos desde la elección.',
+  aboutNetworkLabel: 'Conectividad',
+  aboutProductImageTitle: 'Equipos para conectar más',
+  aboutImage1: '/productos_tienda_tecnologia_20/13_router_wifi.png',
+  aboutImage2: '/productos_tienda_tecnologia_20/14_switch_red.png',
+  aboutPurposeEyebrow: 'Lo que nos mueve',
+  aboutPurposeTitle: 'Una mejor experiencia en tecnología',
+  aboutPurposeDescription: 'Combinamos un catálogo especializado con orientación clara para que cada compra responda a una necesidad real.',
+  aboutMissionTitle: 'Nuestra misión',
   aboutMission: 'Brindar soluciones tecnológicas de red confiables y accesibles para empresas y hogares del Perú.',
+  aboutVisionTitle: 'Nuestra visión',
   aboutVision: 'Ser la tienda líder en equipos de redes y tecnología en la región, reconocida por calidad y servicio.',
+  aboutTeamEyebrow: 'Personas detrás de SiscomRed',
+  aboutTeamTitle: 'Nuestro equipo',
+  aboutTeamDescription: 'Personas listas para orientarte en tus compras y proyectos de tecnología.',
+  aboutCtaEyebrow: 'Estamos para ayudarte',
+  aboutCtaTitle: 'Encuentra la tecnología que tu proyecto necesita.',
+  aboutCtaButton: 'Solicitar asesoría',
   aboutTeam: [
     { name: 'Carlos Mendoza', role: 'Gerente General', image: 'https://i.pravatar.cc/150?img=11' },
     { name: 'Lucía Torres', role: 'Jefa de Ventas', image: 'https://i.pravatar.cc/150?img=47' },
     { name: 'Miguel Ríos', role: 'Soporte Técnico', image: 'https://i.pravatar.cc/150?img=15' },
     { name: 'Ana Paredes', role: 'Atención al Cliente', image: 'https://i.pravatar.cc/150?img=45' },
+  ],
+  projects: [
+    { icon: 'building', title: 'Red Corporativa — Empresa Minera', description: 'Instalación de infraestructura de red con switches Cisco y cableado estructurado para 200 puestos de trabajo.', tags: ['Cisco', 'Cableado Cat6A', 'VLANs'], year: '2024' },
+    { icon: 'wifi', title: 'Cobertura Wi-Fi — Centro Comercial', description: 'Despliegue de 45 access points Ubiquiti para cobertura total en un centro comercial de 3 pisos.', tags: ['Ubiquiti', 'Wi-Fi 6', 'UniFi'], year: '2024' },
+    { icon: 'server', title: 'Data Center — Municipalidad', description: 'Diseño e implementación de sala de servidores con switches core MikroTik y sistema de respaldo.', tags: ['MikroTik', 'Servidores', 'UPS'], year: '2023' },
+    { icon: 'shield', title: 'Seguridad de Red — Hospital Regional', description: 'Configuración de firewall, segmentación de red y monitoreo 24/7 para un hospital con 500 dispositivos.', tags: ['Firewall', 'VPN', 'Monitoreo'], year: '2023' },
+    { icon: 'wifi', title: 'Internet Rural — Comunidades Andinas', description: 'Proyecto de conectividad para 8 comunidades rurales usando enlaces punto a punto y equipos MikroTik.', tags: ['MikroTik', 'Punto a Punto', 'Rural'], year: '2022' },
+    { icon: 'building', title: 'Red Universitaria — Campus Norte', description: 'Actualización completa de la red universitaria con fibra óptica y switching de alta disponibilidad.', tags: ['Fibra Óptica', 'Alta Disponibilidad', 'Core Switch'], year: '2022' },
   ],
   stat1Value: '500',  stat1Suffix: '+',     stat1Label: 'Productos en stock',
   stat2Value: '2000', stat2Suffix: '+',     stat2Label: 'Clientes satisfechos',

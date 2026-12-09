@@ -44,6 +44,8 @@ const AdminAdministrators = lazy(() => import("./pages/admin/AdminAdministrators
 const AdminInventory = lazy(() => import("./pages/admin/AdminInventory"));
 const AdminMarketing = lazy(() => import("./pages/admin/AdminMarketing"));
 const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
+const AdminAbout = lazy(() => import("./pages/admin/AdminAbout"));
+const AdminProjects = lazy(() => import("./pages/admin/AdminProjects"));
 
 function AdminGuard({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isVerifying } = useAdmin();
@@ -136,9 +138,10 @@ export default function App() {
                     <Route path="administradores" element={<AdminAdministrators />} />
                     <Route path="ajustes"         element={<AdminSettings />} />
                     <Route path="configuracion"   element={<AdminSettings />} />
+                    <Route path="nosotros"        element={<AdminAbout />} />
+                    <Route path="proyectos"       element={<AdminProjects />} />
                     <Route path="analytics"       element={<Navigate to="/admin/reportes" replace />} />
                     <Route path="seguimiento"     element={<Navigate to="/admin/pedidos" replace />} />
-                    <Route path="nosotros"        element={<Navigate to="/admin/ajustes" replace />} />
                     <Route path="*"               element={<NotFound />} />
                   </Route>
                   <Route path="/*" element={

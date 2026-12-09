@@ -83,6 +83,14 @@ export const couponSchema = (otherCodes: string[], isNew: boolean) => z.object({
   }
 });
 
+export const projectSchema = z.object({
+  title: text('El título', 3, 120),
+  description: text('La descripción', 10, 2000),
+  tags: z.array(z.string().trim().min(1).max(500)).max(30, 'Agrega hasta 30 etiquetas'),
+  year: z.string().trim().regex(/^\d{4}$/, 'Ingresa un año de cuatro dígitos'),
+  icon: z.enum(['building', 'wifi', 'server', 'shield']),
+});
+
 export const customerSchema = (otherEmails: string[]) => z.object({
   name: personName('El nombre'),
   email: email().refine(value => !otherEmails.includes(value), 'Ya existe un cliente con ese correo'),

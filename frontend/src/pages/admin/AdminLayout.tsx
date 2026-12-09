@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Bell, BarChart3, ExternalLink, FolderOpen, Home, ImageIcon, LogOut, Menu, Package, PanelLeftClose,
+  Bell, BarChart3, BriefcaseBusiness, ExternalLink, FolderOpen, Home, ImageIcon, Info, LogOut, Menu, Package, PanelLeftClose,
   PanelLeftOpen, RefreshCw, Settings, ShieldCheck, ShoppingCart, Star, Tag, Users, Warehouse, type LucideIcon,
 } from 'lucide-react';
 import { useAdmin } from '../../context/AdminContext';
@@ -27,6 +27,10 @@ const navGroups: { title: string; items: NavItem[] }[] = [
     { to: '/admin/clientes', label: 'Clientes', icon: Users },
     { to: '/admin/promociones', label: 'Promociones', icon: Tag },
     { to: '/admin/resenas', label: 'Reseñas', icon: Star },
+  ] },
+  { title: 'Contenido', items: [
+    { to: '/admin/nosotros', label: 'Nosotros', icon: Info },
+    { to: '/admin/proyectos', label: 'Proyectos', icon: BriefcaseBusiness },
   ] },
   { title: 'Sistema', items: [
     { to: '/admin/administradores', label: 'Administradores', icon: ShieldCheck },
