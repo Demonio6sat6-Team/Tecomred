@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell, BarChart3, BriefcaseBusiness, ExternalLink, FolderOpen, Home, ImageIcon, Info, LogOut, Menu, Package, PanelLeftClose,
-  PanelLeftOpen, RefreshCw, Settings, ShieldCheck, ShoppingCart, Star, Tag, Users, Warehouse, type LucideIcon,
+  PanelLeftOpen, RefreshCw, Settings, ShieldCheck, Tag, Warehouse, type LucideIcon,
 } from 'lucide-react';
 import { useAdmin } from '../../context/AdminContext';
 import { adminAlert } from '../../utils/adminAlerts';
@@ -14,7 +14,6 @@ type NavItem = { to: string; label: string; icon: LucideIcon };
 const navGroups: { title: string; items: NavItem[] }[] = [
   { title: 'Principal', items: [
     { to: '/admin/dashboard', label: 'Dashboard', icon: Home },
-    { to: '/admin/pedidos', label: 'Órdenes', icon: ShoppingCart },
     { to: '/admin/reportes', label: 'Reportes', icon: BarChart3 },
   ] },
   { title: 'Catálogo', items: [
@@ -24,9 +23,7 @@ const navGroups: { title: string; items: NavItem[] }[] = [
     { to: '/admin/medios', label: 'Medios', icon: ImageIcon },
   ] },
   { title: 'Clientes', items: [
-    { to: '/admin/clientes', label: 'Clientes', icon: Users },
     { to: '/admin/promociones', label: 'Promociones', icon: Tag },
-    { to: '/admin/resenas', label: 'Reseñas', icon: Star },
   ] },
   { title: 'Contenido', items: [
     { to: '/admin/nosotros', label: 'Nosotros', icon: Info },
@@ -50,7 +47,7 @@ function Logo({ compact }: { compact: boolean }) {
 }
 
 export default function AdminLayout() {
-  const { logout, orders, products, customers, reviews, isSettingsLoading, isSavingSettings, settingsError, productsError, ordersError, adminRecordsError, refreshAll, isDataLoading } = useAdmin();
+  const { logout, orders, products, customers, isSettingsLoading, isSavingSettings, settingsError, productsError, ordersError, adminRecordsError, refreshAll, isDataLoading } = useAdmin();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -59,11 +56,9 @@ export default function AdminLayout() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const pendingOrders = orders.filter(order => order.status === 'Pendiente').length;
-  const pendingReviews = reviews.filter(review => review.approved === false).length;
   const lowStock = products.filter(product => product.stock <= 5).length;
   const badges: Record<string, { count: number; warn?: boolean }> = {
     '/admin/pedidos': { count: pendingOrders },
-    '/admin/resenas': { count: pendingReviews },
     '/admin/inventario': { count: lowStock, warn: true },
   };
   const query = search.trim().toLocaleLowerCase('es');
