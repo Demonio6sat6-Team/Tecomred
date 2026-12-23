@@ -73,6 +73,6 @@ export default function AdminAnalytics() {
         {isLiveConnected && topPages.length ? <div className="mt-5 space-y-4">{topPages.slice(0, 6).map(page => <div key={page.path}><div className="mb-1 flex items-center justify-between gap-3 text-sm"><span className="min-w-0 truncate font-medium text-slate-800">{page.label}</span><span className="font-bold text-slate-800">{page.count}</span></div><div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-green-500" style={{ width: `${Math.round(page.count / Math.max(1, topPages[0].count) * 100)}%` }} /></div></div>)}</div> : <div className="grid min-h-56 place-items-center text-center text-sm text-slate-500">{isLiveConnected ? 'Aún no hay visitas registradas.' : 'Disponible cuando se conecte el servidor.'}</div>}
       </section>
     </div>
-    <div className="grid gap-3 sm:grid-cols-2"><Link to="/admin/pedidos" className="admin-ref-card flex items-center justify-between p-5 text-sm font-semibold text-blue-700 hover:border-blue-300">Ver todos los pedidos <ArrowRight className="h-4 w-4" /></Link><Link to="/admin/inventario" className="admin-ref-card flex items-center justify-between p-5 text-sm font-semibold text-blue-700 hover:border-blue-300">Revisar inventario <ArrowRight className="h-4 w-4" /></Link></div>
+    <div><Link to="/admin/inventario" className="admin-ref-card flex items-center justify-between p-5 text-sm font-semibold text-blue-700 hover:border-blue-300">Revisar inventario <ArrowRight className="h-4 w-4" /></Link></div>
   </div>;
 }

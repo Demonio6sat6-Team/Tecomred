@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Bell, BarChart3, BriefcaseBusiness, ExternalLink, FolderOpen, Home, ImageIcon, Info, LogOut, Menu, Package, PanelLeftClose,
+  BarChart3, BriefcaseBusiness, ExternalLink, FolderOpen, Home, ImageIcon, Info, LogOut, Menu, Package, PanelLeftClose,
   PanelLeftOpen, RefreshCw, Settings, ShieldCheck, Tag, Warehouse, type LucideIcon,
 } from 'lucide-react';
 import { useAdmin } from '../../context/AdminContext';
@@ -22,7 +22,7 @@ const navGroups: { title: string; items: NavItem[] }[] = [
     { to: '/admin/categorias', label: 'Categorías y marcas', icon: FolderOpen },
     { to: '/admin/medios', label: 'Medios', icon: ImageIcon },
   ] },
-  { title: 'Clientes', items: [
+  { title: 'Marketing', items: [
     { to: '/admin/promociones', label: 'Promociones', icon: Tag },
   ] },
   { title: 'Contenido', items: [
@@ -47,7 +47,7 @@ function Logo({ compact }: { compact: boolean }) {
 }
 
 export default function AdminLayout() {
-  const { logout, orders, products, customers, isSettingsLoading, isSavingSettings, settingsError, productsError, ordersError, adminRecordsError, refreshAll, isDataLoading } = useAdmin();
+  const { logout, orders, products, isSettingsLoading, isSavingSettings, settingsError, productsError, ordersError, adminRecordsError, refreshAll, isDataLoading } = useAdmin();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -55,10 +55,8 @@ export default function AdminLayout() {
   const [search, setSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const pendingOrders = orders.filter(order => order.status === 'Pendiente').length;
   const lowStock = products.filter(product => product.stock <= 5).length;
   const badges: Record<string, { count: number; warn?: boolean }> = {
-    '/admin/pedidos': { count: pendingOrders },
     '/admin/inventario': { count: lowStock, warn: true },
   };
   const query = search.trim().toLocaleLowerCase('es');
@@ -92,11 +90,9 @@ export default function AdminLayout() {
 
     return [
       ...matchingPages,
-      ...orders.filter(order => `${order.id} ${order.customer} ${order.email}`.toLocaleLowerCase('es').includes(query)).slice(0, 3).map(order => ({ label: order.id, detail: order.customer, to: `/admin/pedidos?search=${encodeURIComponent(order.id)}`, type: 'Orden' })),
       ...products.filter(product => product.name.toLocaleLowerCase('es').includes(query)).slice(0, 4).map(product => ({ label: product.name, detail: product.category, to: `/admin/productos?search=${encodeURIComponent(product.name)}`, type: 'Producto' })),
-      ...customers.filter(customer => `${customer.name} ${customer.email}`.toLocaleLowerCase('es').includes(query)).slice(0, 3).map(customer => ({ label: customer.name, detail: customer.email, to: `/admin/clientes?search=${encodeURIComponent(customer.email)}`, type: 'Cliente' })),
     ];
-  }, [query, orders, products, customers]);
+  }, [query, orders, products]);
 
   const compact = collapsed && !mobileOpen;
   const sidebarWidth = collapsed ? 'lg:w-[78px]' : 'lg:w-[256px]';
@@ -183,7 +179,7 @@ export default function AdminLayout() {
           <form onSubmit={submitSearch} className="relative mx-auto hidden w-full max-w-[480px] min-w-0 flex-1 md:block" role="search">
             <label className="admin-search block">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input value={search} maxLength={80} onChange={event => { setSearch(event.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} onBlur={() => window.setTimeout(() => setSearchOpen(false), 150)} onKeyDown={event => { if (event.key === 'Escape') { setSearch(''); setSearchOpen(false); } }} placeholder="Buscar órdenes, productos, clientes…" aria-label="Buscar en el panel" className="admin-input !min-h-[38px] !bg-slate-50" />
+              <input value={search} maxLength={80} onChange={event => { setSearch(event.target.value); setSearchOpen(true); }} onFocus={() => setSearchOpen(true)} onBlur={() => window.setTimeout(() => setSearchOpen(false), 150)} onKeyDown={event => { if (event.key === 'Escape') { setSearch(''); setSearchOpen(false); } }} placeholder="Buscar productos…" aria-label="Buscar en el panel" className="admin-input !min-h-[38px] !bg-slate-50" />
             </label>
             {searchOpen && query.length >= 2 && <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
               {results.length ? results.map(result => <button type="button" key={`${result.type}-${result.to}`} onMouseDown={event => event.preventDefault()} onClick={() => goToResult(result.to)} className="flex w-full items-center gap-3 border-b border-slate-100 px-4 py-2.5 text-left last:border-0 hover:bg-blue-50"><span className="w-16 text-[10px] font-bold uppercase tracking-wide text-blue-600">{result.type}</span><span className="min-w-0 truncate text-sm font-semibold text-slate-800">{result.label}</span><span className="ml-auto max-w-32 truncate text-xs text-slate-500">{result.detail}</span></button>) : <p className="px-4 py-3 text-sm text-slate-500">Sin coincidencias. Pulsa Enter para buscar en productos.</p>}
@@ -192,7 +188,6 @@ export default function AdminLayout() {
           <div className="ml-auto flex items-center gap-1 sm:gap-1.5">
             <span className="mr-1 hidden xl:inline-flex"><LiveStatus /></span>
             <button onClick={() => void handleRefresh()} disabled={refreshing} className="admin-icon-button" aria-label="Actualizar datos" title="Actualizar datos"><RefreshCw className={`h-[18px] w-[18px] ${refreshing ? 'animate-spin' : ''}`} /></button>
-            <Link to="/admin/pedidos?status=Pendiente" className="admin-icon-button relative" aria-label={`${pendingOrders} órdenes pendientes`} title="Órdenes pendientes"><Bell className="h-[18px] w-[18px]" />{pendingOrders > 0 && <span className="tabular absolute -right-0.5 -top-0.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white ring-2 ring-white">{pendingOrders}</span>}</Link>
             <a href="/" target="_blank" rel="noopener noreferrer" className="admin-btn admin-btn-secondary admin-btn-sm ml-1 hidden sm:inline-flex" title="Abrir la tienda en otra pestaña"><ExternalLink className="h-3.5 w-3.5" /> Ver tienda</a>
           </div>
         </header>

@@ -81,9 +81,6 @@ const PAGE_LABELS: Record<string, string> = {
   '/admin/dashboard':  'Admin Dashboard',
   '/admin/analytics':  'Admin Analytics',
   '/admin/productos':  'Admin Productos',
-  '/admin/pedidos':    'Admin Pedidos',
-  '/admin/clientes':   'Admin Clientes',
-  '/admin/resenas':    'Admin Reseñas',
   '/admin/cupones':    'Admin Cupones',
   '/admin/ajustes':    'Admin Ajustes',
 };

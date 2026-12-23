@@ -34,11 +34,8 @@ const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
 const AdminProducts = lazy(() => import("./pages/admin/AdminProducts"));
 const AdminMedia = lazy(() => import("./pages/admin/AdminMedia"));
-const AdminOrdersPage = lazy(() => import("./pages/admin/AdminOrdersPage"));
 const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
 const AdminCategories = lazy(() => import("./pages/admin/AdminCategories"));
-const AdminCustomers = lazy(() => import("./pages/admin/AdminCustomers"));
-const AdminReviewsPage = lazy(() => import("./pages/admin/AdminReviewsPage"));
 const AdminCoupons = lazy(() => import("./pages/admin/AdminCoupons"));
 const AdminAdministrators = lazy(() => import("./pages/admin/AdminAdministrators"));
 const AdminInventory = lazy(() => import("./pages/admin/AdminInventory"));
@@ -128,11 +125,8 @@ export default function App() {
                     <Route path="inventario"      element={<AdminInventory />} />
                     <Route path="medios"          element={<AdminMedia />} />
                     <Route path="categorias"      element={<AdminCategories />} />
-                    <Route path="pedidos"         element={<AdminOrdersPage />} />
-                    <Route path="clientes"        element={<AdminCustomers />} />
                     <Route path="cupones"         element={<AdminCoupons />} />
                     <Route path="promociones"     element={<AdminCoupons />} />
-                    <Route path="resenas"         element={<AdminReviewsPage />} />
                     <Route path="marketing"       element={<AdminMarketing />} />
                     <Route path="reportes"        element={<AdminAnalytics />} />
                     <Route path="administradores" element={<AdminAdministrators />} />
@@ -143,7 +137,10 @@ export default function App() {
                     <Route path="contenido"       element={<Navigate to="/admin/nosotros" replace />} />
                     <Route path="sobre-nosotros"  element={<Navigate to="/admin/nosotros" replace />} />
                     <Route path="analytics"       element={<Navigate to="/admin/reportes" replace />} />
-                    <Route path="seguimiento"     element={<Navigate to="/admin/pedidos" replace />} />
+                    <Route path="pedidos"         element={<Navigate to="/admin/dashboard" replace />} />
+                    <Route path="clientes"        element={<Navigate to="/admin/dashboard" replace />} />
+                    <Route path="resenas"         element={<Navigate to="/admin/dashboard" replace />} />
+                    <Route path="seguimiento"     element={<Navigate to="/admin/dashboard" replace />} />
                     <Route path="*"               element={<NotFound />} />
                   </Route>
                   <Route path="/*" element={

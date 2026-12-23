@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ArrowRight, CalendarDays, Clock, Package, ShoppingCart, Star, UserPlus, Wallet } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CalendarDays, Package, ShoppingCart, UserPlus, Wallet } from 'lucide-react';
 import { useAdmin, type Order } from '../../context/AdminContext';
-import { Badge, LiveStatus, StatCard } from '../../components/admin/AdminUI';
-import { orderStatusTone } from '../../utils/adminFormat';
+import { LiveStatus, StatCard } from '../../components/admin/AdminUI';
 import { useCurrency } from '../../hooks/useCurrency';
 import { parseFlexibleDate } from '../../utils/dateUtils';
 
@@ -27,12 +26,8 @@ function getRange(period: Period, now: Date) {
   return { start, end, previousStart, previousEnd };
 }
 
-function StatusPill({ status }: { status: Order['status'] }) {
-  return <Badge tone={orderStatusTone[status]}>{status}</Badge>;
-}
-
 export default function AdminDashboard() {
-  const { products, orders, reviews } = useAdmin();
+  const { products, orders } = useAdmin();
   const { formatShort } = useCurrency();
   const [period, setPeriod] = useState<Period>('month');
   const [grouping, setGrouping] = useState<Grouping>('daily');
@@ -62,9 +57,7 @@ export default function AdminDashboard() {
     { label: 'Productos vendidos', value: sold.toLocaleString('es-PE'), icon: Package, tone: 'sky' as const, change: change(sold, priorSold) },
   ];
   const attention = [
-    { label: 'Órdenes pendientes', value: orders.filter(order => order.status === 'Pendiente').length, to: '/admin/pedidos?status=Pendiente', icon: Clock, tone: 'amber' as const },
     { label: 'Productos con stock bajo', value: products.filter(product => product.stock <= 5).length, to: '/admin/inventario', icon: AlertTriangle, tone: 'rose' as const },
-    { label: 'Reseñas por moderar', value: reviews.filter(review => review.approved === false).length, to: '/admin/resenas', icon: Star, tone: 'violet' as const },
   ];
 
   const chart = (() => {
@@ -101,7 +94,6 @@ export default function AdminDashboard() {
   }));
   const categories = [...categoryData].sort((a, b) => b[1].units - a[1].units).slice(0, 5);
   const topProducts = [...productData].sort((a, b) => b[1].units - a[1].units).slice(0, 5);
-  const recentOrders = [...currentOrders].sort((a, b) => asDate(b.date).getTime() - asDate(a.date).getTime()).slice(0, 5);
   const dateLabel = (date: Date) => date.toLocaleDateString('es-PE', { day: '2-digit', month: 'short' });
   const rangeLabel = `${dateLabel(start)} - ${dateLabel(new Date(end.getTime() - 1))} ${end.getFullYear()}`;
 
@@ -131,9 +123,6 @@ export default function AdminDashboard() {
       <section className="admin-ref-card min-w-0 p-4"><div className="flex items-center justify-between"><h3 className="text-[16px] font-bold">Categorías más vendidas</h3><Link to="/admin/categorias" className="text-xs font-medium text-blue-600 hover:underline">Ver todas</Link></div>{categories.length ? <div className="mt-3 divide-y divide-slate-100">{categories.map(([name, data]) => <div key={name} className="flex items-center gap-3 py-2"><img src={data.image} alt="" className="h-10 w-10 shrink-0 rounded-md bg-slate-50 object-contain" /><div className="min-w-0 flex-1"><div className="flex items-center justify-between gap-2"><p className="truncate text-xs font-semibold text-slate-800">{name}</p><span className="text-[11px] font-medium text-slate-700">{sold ? ((data.units / sold) * 100).toFixed(1) : 0}%</span></div><p className="text-[11px] text-slate-500">{data.units} vendidos</p><div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#36a229]" style={{ width: `${sold ? (data.units / sold) * 100 : 0}%` }} /></div></div></div>)}</div> : <div className="flex h-[270px] flex-col items-center justify-center text-center"><Package className="mb-2 h-7 w-7 text-slate-300" /><p className="text-sm font-semibold text-slate-700">Sin categorías vendidas aún</p><p className="mt-1 text-xs text-slate-500">Aparecerán al completar pedidos.</p></div>}</section>
     </div>
 
-    <div className="grid gap-3.5 xl:grid-cols-[minmax(0,1.75fr)_minmax(330px,1fr)]">
-      <section className="admin-ref-card min-w-0 p-4"><div className="mb-3 flex items-center justify-between"><h3 className="text-[16px] font-bold">Órdenes recientes</h3><Link to="/admin/pedidos" className="text-xs font-medium text-blue-600 hover:underline">Ver todas</Link></div><div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr><th className="px-2 py-2"># Orden</th><th className="px-2 py-2">Cliente</th><th className="px-2 py-2">Fecha</th><th className="px-2 py-2">Estado</th><th className="px-2 py-2 text-right">Total</th><th className="px-2 py-2 text-center">Acciones</th></tr></thead><tbody>{recentOrders.map(order => <tr key={order.id} className="border-b border-slate-100 last:border-0"><td className="px-2 py-2"><Link to={`/admin/pedidos?search=${encodeURIComponent(order.id)}`} className="font-semibold text-blue-600 hover:underline">{order.id}</Link></td><td className="max-w-36 truncate px-2 py-2 text-slate-700">{order.customer}</td><td className="whitespace-nowrap px-2 py-2 text-slate-500">{order.date}</td><td className="px-2 py-2"><StatusPill status={order.status} /></td><td className="px-2 py-2 text-right font-semibold text-slate-800">{formatShort(order.total)}</td><td className="px-2 py-2 text-center"><Link to={`/admin/pedidos?search=${encodeURIComponent(order.id)}`} aria-label={`Ver orden ${order.id}`} className="inline-flex rounded-md border border-slate-200 px-2 py-1 text-slate-600 hover:bg-slate-50">···</Link></td></tr>)}</tbody></table>{!recentOrders.length && <p className="py-10 text-center text-sm text-slate-500">No hay órdenes en este período.</p>}</div></section>
-      <section className="admin-ref-card min-w-0 p-4"><div className="mb-3 flex items-center justify-between"><h3 className="text-[16px] font-bold">Productos con mayor rendimiento</h3><Link to="/admin/productos" className="text-xs font-medium text-blue-600 hover:underline">Ver todos</Link></div><div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr><th className="px-2 py-2">Producto</th><th className="px-2 py-2 text-right">Ventas</th><th className="px-2 py-2 text-right">Ingresos</th></tr></thead><tbody>{topProducts.map(([id, data]) => { const product = productById.get(id); return product && <tr key={id} className="border-b border-slate-100 last:border-0"><td className="px-2 py-2"><div className="flex min-w-0 items-center gap-2"><img src={product.image} alt="" className="h-8 w-8 shrink-0 rounded bg-slate-50 object-contain" /><span className="max-w-40 truncate text-slate-700">{product.name}</span></div></td><td className="px-2 py-2 text-right font-medium text-slate-700">{data.units}</td><td className="px-2 py-2 text-right font-medium text-slate-800">{formatShort(data.revenue)}</td></tr>; })}</tbody></table>{!topProducts.length && <p className="py-10 text-center text-sm text-slate-500">Aún no hay productos vendidos.</p>}</div></section>
-    </div>
+    <section className="admin-ref-card min-w-0 p-4"><div className="mb-3 flex items-center justify-between"><h3 className="text-[16px] font-bold">Productos con mayor rendimiento</h3><Link to="/admin/productos" className="text-xs font-medium text-blue-600 hover:underline">Ver todos</Link></div><div className="overflow-x-auto"><table className="w-full text-left text-xs"><thead><tr><th className="px-2 py-2">Producto</th><th className="px-2 py-2 text-right">Ventas</th><th className="px-2 py-2 text-right">Ingresos</th></tr></thead><tbody>{topProducts.map(([id, data]) => { const product = productById.get(id); return product && <tr key={id} className="border-b border-slate-100 last:border-0"><td className="px-2 py-2"><div className="flex min-w-0 items-center gap-2"><img src={product.image} alt="" className="h-8 w-8 shrink-0 rounded bg-slate-50 object-contain" /><span className="max-w-40 truncate text-slate-700">{product.name}</span></div></td><td className="px-2 py-2 text-right font-medium text-slate-700">{data.units}</td><td className="px-2 py-2 text-right font-medium text-slate-800">{formatShort(data.revenue)}</td></tr>; })}</tbody></table>{!topProducts.length && <p className="py-10 text-center text-sm text-slate-500">Aún no hay productos vendidos.</p>}</div></section>
   </div>;
 }

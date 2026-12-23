@@ -1,26 +1,22 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BadgePercent, MessageCircle, Settings, Star, Tag, TicketPercent, Users } from 'lucide-react';
+import { ArrowRight, BadgePercent, MessageCircle, Settings, Star, Tag, TicketPercent } from 'lucide-react';
 import { useAdmin } from '../../context/AdminContext';
 import { useCurrency } from '../../hooks/useCurrency';
 import { PageHeader, StatCard } from '../../components/admin/AdminUI';
 
 export default function AdminMarketing() {
-  const { coupons, reviews, orders, customers, settings } = useAdmin();
+  const { coupons, orders, settings } = useAdmin();
   const { formatShort } = useCurrency();
   const now = new Date();
   const activeCoupons = coupons.filter(coupon => coupon.active && coupon.uses < coupon.maxUses && (!coupon.expiry || new Date(`${coupon.expiry}T23:59:59`) >= now));
-  const pendingReviews = reviews.filter(review => review.approved === false).length;
   const ordersWithCoupon = orders.filter(order => order.couponCode && order.status !== 'Cancelado');
   const discountGiven = ordersWithCoupon.reduce((sum, order) => sum + (order.discount || 0), 0);
   const couponRevenue = ordersWithCoupon.reduce((sum, order) => sum + order.total, 0);
   const topCoupons = [...coupons].sort((a, b) => b.uses - a.uses).slice(0, 5);
   const maxUses = Math.max(1, ...topCoupons.map(coupon => coupon.uses));
-  const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : 0;
 
   const modules = [
     { to: '/admin/promociones', icon: Tag, tone: 'blue', title: 'Promociones', text: `${activeCoupons.length} cupones vigentes. Crea descuentos y controla su vigencia.`, cta: 'Gestionar promociones' },
-    { to: '/admin/resenas', icon: Star, tone: 'amber', title: 'Reseñas', text: `${pendingReviews} pendientes de moderación · calificación media ${average ? average.toFixed(1) : '—'}.`, cta: 'Revisar reseñas' },
-    { to: '/admin/clientes', icon: Users, tone: 'green', title: 'Clientes', text: `${customers.length} clientes en el directorio para campañas y seguimiento.`, cta: 'Ver clientes' },
   ] as const;
 
   return (
